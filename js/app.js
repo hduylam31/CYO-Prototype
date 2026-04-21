@@ -47,10 +47,10 @@ function switchTab(tab) {
 
   // Update breadcrumb
   const LABELS = {
-    uc5: ['UC5', 'Insight Discovery'],
+    uc5: ['UC1', 'Insight Discovery'],
     uc2: ['UC2', 'Segment Builder'],
-    uc7: ['UC7', 'Content Recommender'],
-    uc8: ['UC8', 'Approval Workflow']
+    uc7: ['UC3', 'Content Recommender'],
+    uc8: ['UC4', 'Approval Workflow']
   };
   const [uc, title] = LABELS[tab];
   document.getElementById('breadcrumb').innerHTML =
@@ -276,6 +276,12 @@ function appendAIResponse(data) {
         <span>${data.highlight}</span>
       </div>
       ${suggestions ? `<div class="suggestion-chips">${suggestions}</div>` : ''}
+      
+      <div class="insight-approval" style="margin-top: 14px; border-top: 1px dashed var(--border); padding-top: 12px; display: flex; gap: 8px; align-items: center;">
+        <span style="font-size: 12px; color: var(--text-3); margin-right: 4px;">Xác nhận insight:</span>
+        <button onclick="handleInsightApproval(this, true)" style="background: #f0fdf4; border: 1px solid #bbf7d0; color: #15803d; padding: 5px 12px; border-radius: 6px; font-size: 11px; cursor: pointer; transition: all 0.2s; font-weight: 500;"><i class="fa-solid fa-check"></i> Chính xác</button>
+        <button onclick="handleInsightApproval(this, false)" style="background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; padding: 5px 12px; border-radius: 6px; font-size: 11px; cursor: pointer; transition: all 0.2s; font-weight: 500;"><i class="fa-solid fa-xmark"></i> Báo lỗi</button>
+      </div>
     </div>`;
 
   messages.appendChild(div);
@@ -284,6 +290,17 @@ function appendAIResponse(data) {
 
 function escapeHtml(str) {
   return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function handleInsightApproval(btn, isApproved) {
+  const container = btn.parentElement;
+  if (isApproved) {
+    container.innerHTML = '<span style="font-size: 12px; color: #15803d; font-weight: 500; background: #f0fdf4; padding: 6px 12px; border-radius: 6px; border: 1px solid #bbf7d0;"><i class="fa-solid fa-circle-check"></i> Đã xác nhận insight chính xác</span>';
+    showToast('Đã xác nhận insight! Kết quả sẽ được lưu vào hệ thống.', 'success');
+  } else {
+    container.innerHTML = '<span style="font-size: 12px; color: #b91c1c; font-weight: 500; background: #fef2f2; padding: 6px 12px; border-radius: 6px; border: 1px solid #fecaca;"><i class="fa-solid fa-circle-exclamation"></i> Đã gửi báo cáo lỗi đến AI Team</span>';
+    showToast('Cảm ơn bạn đã phản hồi. AI Team sẽ kiểm tra lại.', 'info');
+  }
 }
 
 // ════════════════════════════════════════
@@ -465,7 +482,7 @@ function sendToUC7() {
     const countEl = chip.querySelector('#uc7-segment-count');
     countEl.textContent = count.toLocaleString() + ' KH';
     countEl.classList.remove('hidden');
-    showToast('Segment đã được chuyển sang UC7!', 'success');
+    showToast('Segment đã được chuyển sang UC3!', 'success');
   }, 300);
 }
 
@@ -575,7 +592,7 @@ function renderDrafts(goal, channel, variants) {
             <i class="fa-solid fa-rotate"></i> Tạo lại
           </button>
           <button class="btn-primary" onclick="submitToUC8('${key}')">
-            <i class="fa-solid fa-arrow-up-right-from-square"></i> Gửi sang UC8
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> Gửi sang UC4
           </button>
         </div>
       </div>`;
@@ -642,7 +659,7 @@ function submitToUC8(variantKey) {
   const step6 = document.getElementById('uc7-step-6');
   if (step6) step6.classList.add('done');
 
-  showToast(`Campaign đã gửi sang UC8 để duyệt!`, 'success');
+  showToast(`Campaign đã gửi sang UC4 để duyệt!`, 'success');
   setTimeout(() => switchTab('uc8'), 1200);
 }
 
