@@ -23,10 +23,10 @@
 
   <nav class="sidebar-nav">
     <p class="nav-label">WORKFLOWS</p>
-    <button class="nav-btn active" data-tab="uc5" onclick="switchTab('uc5')">
-      <span class="nav-icon uc5-bg"><i class="fa-solid fa-comments"></i></span>
+    <button class="nav-btn active" data-tab="UC1" onclick="switchTab('UC1')">
+      <span class="nav-icon UC1-bg"><i class="fa-solid fa-comments"></i></span>
       <span class="nav-content">
-        <span class="nav-uc">UC5</span>
+        <span class="nav-uc">UC1</span>
         <span class="nav-title">Insight Discovery</span>
       </span>
     </button>
@@ -37,17 +37,17 @@
         <span class="nav-title">Segment Builder</span>
       </span>
     </button>
-    <button class="nav-btn" data-tab="uc7" onclick="switchTab('uc7')">
-      <span class="nav-icon uc7-bg"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+    <button class="nav-btn" data-tab="UC3" onclick="switchTab('UC3')">
+      <span class="nav-icon UC3-bg"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
       <span class="nav-content">
-        <span class="nav-uc">UC7</span>
+        <span class="nav-uc">UC3</span>
         <span class="nav-title">Content Recommender</span>
       </span>
     </button>
-    <button class="nav-btn" data-tab="uc8" onclick="switchTab('uc8')">
-      <span class="nav-icon uc8-bg"><i class="fa-solid fa-circle-check"></i></span>
+    <button class="nav-btn" data-tab="UC4" onclick="switchTab('UC4')">
+      <span class="nav-icon UC4-bg"><i class="fa-solid fa-circle-check"></i></span>
       <span class="nav-content">
-        <span class="nav-uc">UC8</span>
+        <span class="nav-uc">UC4</span>
         <span class="nav-title">Approval Workflow</span>
       </span>
     </button>
@@ -73,7 +73,7 @@
     <div class="topbar-left">
       <button class="menu-toggle" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button>
       <div id="breadcrumb" class="breadcrumb">
-        <span>UC5</span><i class="fa-solid fa-chevron-right"></i><span>Insight Discovery</span>
+        <span>UC1</span><i class="fa-solid fa-chevron-right"></i><span>Insight Discovery</span>
       </div>
     </div>
     <div class="topbar-right">
@@ -85,10 +85,10 @@
     </div>
   </header>
 
-  <!-- ══════════ UC5: INSIGHT DISCOVERY ══════════ -->
-  <section class="tab-pane active" id="tab-uc5">
+  <!-- ══════════ UC1: INSIGHT DISCOVERY ══════════ -->
+  <section class="tab-pane active" id="tab-UC1">
     <div class="page-header">
-      <div class="page-badge uc5">UC5</div>
+      <div class="page-badge UC1">UC1</div>
       <div>
         <h1 class="page-title">Insight Discovery</h1>
         <p class="page-desc">Chat tiếng Việt với AI để khám phá insight từ 6 triệu records khách hàng</p>
@@ -100,32 +100,32 @@
 
     <!-- WORKFLOW STEPS -->
     <div class="workflow-strip">
-      <div class="wf-step active-step" id="uc5-step-1">
+      <div class="wf-step active-step" id="UC1-step-1">
         <div class="wf-icon user-step"><i class="fa-solid fa-user"></i></div>
         <div class="wf-info"><span class="wf-label">MKT User</span><span class="wf-sub">Chat tiếng Việt</span></div>
       </div>
       <div class="wf-arrow"><i class="fa-solid fa-arrow-right"></i></div>
-      <div class="wf-step" id="uc5-step-2">
+      <div class="wf-step" id="UC1-step-2">
         <div class="wf-icon agent-step"><i class="fa-solid fa-microchip"></i></div>
         <div class="wf-info"><span class="wf-label">CYO MCP</span><span class="wf-sub">Nhận & parse query</span></div>
       </div>
       <div class="wf-arrow"><i class="fa-solid fa-arrow-right"></i></div>
-      <div class="wf-step" id="uc5-step-3">
+      <div class="wf-step" id="UC1-step-3">
         <div class="wf-icon data-step"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
         <div class="wf-info"><span class="wf-label">DataAnalyst Agent</span><span class="wf-sub">Query Elasticsearch</span></div>
       </div>
       <div class="wf-arrow"><i class="fa-solid fa-arrow-right"></i></div>
-      <div class="wf-step" id="uc5-step-4">
+      <div class="wf-step" id="UC1-step-4">
         <div class="wf-icon insight-step"><i class="fa-solid fa-brain"></i></div>
         <div class="wf-info"><span class="wf-label">InsightGen Agent</span><span class="wf-sub">RFM · Cohort · Trend</span></div>
       </div>
       <div class="wf-arrow"><i class="fa-solid fa-arrow-right"></i></div>
-      <div class="wf-step" id="uc5-step-5">
+      <div class="wf-step" id="UC1-step-5">
         <div class="wf-icon verify-step"><i class="fa-solid fa-shield-halved"></i></div>
         <div class="wf-info"><span class="wf-label">QualifyCheck Agent</span><span class="wf-sub">Chống hallucination</span></div>
       </div>
       <div class="wf-arrow"><i class="fa-solid fa-arrow-right"></i></div>
-      <div class="wf-step" id="uc5-step-6">
+      <div class="wf-step" id="UC1-step-6">
         <div class="wf-icon result-step"><i class="fa-solid fa-chart-column"></i></div>
         <div class="wf-info"><span class="wf-label">Kết quả trả về</span><span class="wf-sub">Sơ đồ · Bảng · Gợi ý</span></div>
       </div>
@@ -135,7 +135,7 @@
     <div class="chat-container">
       <div class="chat-sidebar">
         <p class="chat-side-title"><i class="fa-solid fa-lightbulb"></i> Câu hỏi mẫu</p>
-        <div class="sample-questions" id="uc5-samples">
+        <div class="sample-questions" id="UC1-samples">
           <button class="sample-q" onclick="fillQuestion(this)">Tháng này KH nào chưa mua lại từ 60 ngày trở lên?</button>
           <button class="sample-q" onclick="fillQuestion(this)">Top 20 khách hàng có giá trị đơn hàng cao nhất Q4?</button>
           <button class="sample-q" onclick="fillQuestion(this)">Phân tích Cohort retention của KH tháng 10/2024</button>
@@ -146,7 +146,7 @@
       </div>
 
       <div class="chat-main">
-        <div class="chat-messages" id="uc5-messages">
+        <div class="chat-messages" id="UC1-messages">
           <div class="chat-msg system-msg">
             <div class="msg-avatar"><i class="fa-solid fa-robot"></i></div>
             <div class="msg-bubble">
@@ -158,7 +158,7 @@
 
         <div class="chat-input-area">
           <div class="chat-input-wrap">
-            <textarea id="uc5-input" class="chat-input" placeholder="Nhập câu hỏi bằng tiếng Việt... (Enter để gửi)" rows="2"
+            <textarea id="UC1-input" class="chat-input" placeholder="Nhập câu hỏi bằng tiếng Việt... (Enter để gửi)" rows="2"
               onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); sendInsightQuery();}"></textarea>
             <button class="chat-send-btn" onclick="sendInsightQuery()">
               <i class="fa-solid fa-paper-plane"></i>
@@ -311,7 +311,7 @@
             <button class="export-btn sms" onclick="exportChannel('SMS Campaign')"><i class="fa-solid fa-sms"></i> SMS Campaign</button>
             <button class="export-btn fb" onclick="exportChannel('Facebook Ads')"><i class="fa-brands fa-facebook"></i> Facebook Ads</button>
             <button class="export-btn excel" onclick="exportChannel('Excel')"><i class="fa-solid fa-file-excel"></i> Excel</button>
-            <button class="export-btn uc7" onclick="sendToUC7()"><i class="fa-solid fa-wand-magic-sparkles"></i> Gửi sang UC7 →</button>
+            <button class="export-btn UC3" onclick="sendToUC3()"><i class="fa-solid fa-wand-magic-sparkles"></i> Gửi sang UC3 →</button>
           </div>
           <div class="export-status hidden" id="uc2-export-status"></div>
         </div>
@@ -319,10 +319,10 @@
     </div>
   </section>
 
-  <!-- ══════════ UC7: CONTENT RECOMMENDER ══════════ -->
-  <section class="tab-pane" id="tab-uc7">
+  <!-- ══════════ UC3: CONTENT RECOMMENDER ══════════ -->
+  <section class="tab-pane" id="tab-UC3">
     <div class="page-header">
-      <div class="page-badge uc7">UC7</div>
+      <div class="page-badge UC3">UC3</div>
       <div>
         <h1 class="page-title">Content Recommender</h1>
         <p class="page-desc">AI sinh nội dung campaign theo segment, kênh và Brand Voice YODY</p>
@@ -334,38 +334,38 @@
 
     <!-- WORKFLOW STEPS -->
     <div class="workflow-strip">
-      <div class="wf-step active-step" id="uc7-step-1">
+      <div class="wf-step active-step" id="UC3-step-1">
         <div class="wf-icon preview-step"><i class="fa-solid fa-users"></i></div>
         <div class="wf-info"><span class="wf-label">Segment đã tạo</span><span class="wf-sub">Từ UC2</span></div>
       </div>
       <div class="wf-arrow"><i class="fa-solid fa-arrow-right"></i></div>
-      <div class="wf-step" id="uc7-step-2">
+      <div class="wf-step" id="UC3-step-2">
         <div class="wf-icon user-step"><i class="fa-solid fa-bullseye"></i></div>
         <div class="wf-info"><span class="wf-label">Chọn kênh & mục tiêu</span><span class="wf-sub">ZNS · SMS · Email · Push</span></div>
       </div>
       <div class="wf-arrow"><i class="fa-solid fa-arrow-right"></i></div>
-      <div class="wf-step" id="uc7-step-3">
+      <div class="wf-step" id="UC3-step-3">
         <div class="wf-icon agent-step"><i class="fa-solid fa-pen-nib"></i></div>
         <div class="wf-info"><span class="wf-label">ContentGen Agent</span><span class="wf-sub">Profile · BrandVoice · Kênh</span></div>
       </div>
       <div class="wf-arrow"><i class="fa-solid fa-arrow-right"></i></div>
-      <div class="wf-step" id="uc7-step-4">
+      <div class="wf-step" id="UC3-step-4">
         <div class="wf-icon insight-step"><i class="fa-solid fa-copy"></i></div>
         <div class="wf-info"><span class="wf-label">Draft Content</span><span class="wf-sub">Biến thể A/B</span></div>
       </div>
       <div class="wf-arrow"><i class="fa-solid fa-arrow-right"></i></div>
-      <div class="wf-step decision-step" id="uc7-step-5">
+      <div class="wf-step decision-step" id="UC3-step-5">
         <div class="wf-icon user-step"><i class="fa-solid fa-user-pen"></i></div>
         <div class="wf-info"><span class="wf-label">MKT Review</span><span class="wf-sub">Chỉnh sửa tự do</span></div>
       </div>
       <div class="wf-arrow"><i class="fa-solid fa-arrow-right"></i></div>
-      <div class="wf-step" id="uc7-step-6">
+      <div class="wf-step" id="UC3-step-6">
         <div class="wf-icon export-step"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
-        <div class="wf-info"><span class="wf-label">Gửi sang UC8</span><span class="wf-sub">Approval Workflow</span></div>
+        <div class="wf-info"><span class="wf-label">Gửi sang UC4</span><span class="wf-sub">Approval Workflow</span></div>
       </div>
     </div>
 
-    <div class="uc7-layout">
+    <div class="UC3-layout">
       <!-- CONFIG PANEL -->
       <div class="content-config-panel">
         <div class="panel-card">
@@ -373,16 +373,16 @@
 
           <div class="form-group">
             <label>Segment đầu vào</label>
-            <div class="segment-chip" id="uc7-segment-chip">
+            <div class="segment-chip" id="UC3-segment-chip">
               <i class="fa-solid fa-users"></i>
-              <span id="uc7-segment-name">Chưa có segment — vào UC2 để tạo</span>
-              <span class="chip-count hidden" id="uc7-segment-count"></span>
+              <span id="UC3-segment-name">Chưa có segment — vào UC2 để tạo</span>
+              <span class="chip-count hidden" id="UC3-segment-count"></span>
             </div>
           </div>
 
           <div class="form-group">
             <label>Kênh gửi</label>
-            <div class="channel-select" id="uc7-channel-select">
+            <div class="channel-select" id="UC3-channel-select">
               <button class="ch-btn active" data-ch="ZNS" onclick="selectChannel(this)"><i class="fa-solid fa-paper-plane"></i> ZNS Zalo</button>
               <button class="ch-btn" data-ch="SMS" onclick="selectChannel(this)"><i class="fa-solid fa-sms"></i> SMS</button>
               <button class="ch-btn" data-ch="Email" onclick="selectChannel(this)"><i class="fa-solid fa-envelope"></i> Email</button>
@@ -392,7 +392,7 @@
 
           <div class="form-group">
             <label>Mục tiêu Campaign</label>
-            <select class="form-select" id="uc7-goal">
+            <select class="form-select" id="UC3-goal">
               <option value="winback">Win-back (Tái kích hoạt KH)</option>
               <option value="upsell">Upsell (Cross-sell sản phẩm)</option>
               <option value="birthday">Birthday Campaign (Sinh nhật KH)</option>
@@ -419,7 +419,7 @@
             </div>
           </div>
 
-          <button class="btn-primary full-width" onclick="generateContent()" id="uc7-gen-btn">
+          <button class="btn-primary full-width" onclick="generateContent()" id="UC3-gen-btn">
             <i class="fa-solid fa-wand-magic-sparkles"></i> Tạo nội dung với AI
           </button>
         </div>
@@ -427,19 +427,19 @@
 
       <!-- CONTENT DRAFTS -->
       <div class="content-drafts-panel">
-        <div class="drafts-placeholder" id="uc7-placeholder">
+        <div class="drafts-placeholder" id="UC3-placeholder">
           <i class="fa-solid fa-wand-magic-sparkles fa-3x"></i>
           <p>Cấu hình campaign và nhấn <strong>"Tạo nội dung với AI"</strong> để ContentGen Agent sinh draft</p>
         </div>
-        <div class="drafts-container hidden" id="uc7-drafts"></div>
+        <div class="drafts-container hidden" id="UC3-drafts"></div>
       </div>
     </div>
   </section>
 
-  <!-- ══════════ UC8: APPROVAL WORKFLOW ══════════ -->
-  <section class="tab-pane" id="tab-uc8">
+  <!-- ══════════ UC4: APPROVAL WORKFLOW ══════════ -->
+  <section class="tab-pane" id="tab-UC4">
     <div class="page-header">
-      <div class="page-badge uc8">UC8</div>
+      <div class="page-badge UC4">UC4</div>
       <div>
         <h1 class="page-title">Approval Workflow</h1>
         <p class="page-desc">Duyệt campaign trước khi gửi — MKT Lead review và phê duyệt tự động</p>
@@ -451,38 +451,38 @@
 
     <!-- WORKFLOW STEPS -->
     <div class="workflow-strip">
-      <div class="wf-step active-step" id="uc8-step-1">
+      <div class="wf-step active-step" id="UC4-step-1">
         <div class="wf-icon data-step"><i class="fa-solid fa-box"></i></div>
         <div class="wf-info"><span class="wf-label">Campaign Package</span><span class="wf-sub">Segment · Content · Kênh</span></div>
       </div>
       <div class="wf-arrow"><i class="fa-solid fa-arrow-right"></i></div>
-      <div class="wf-step" id="uc8-step-2">
+      <div class="wf-step" id="UC4-step-2">
         <div class="wf-icon user-step"><i class="fa-solid fa-paper-plane"></i></div>
         <div class="wf-info"><span class="wf-label">Submit duyệt</span><span class="wf-sub">MKT Executor gửi</span></div>
       </div>
       <div class="wf-arrow"><i class="fa-solid fa-arrow-right"></i></div>
-      <div class="wf-step" id="uc8-step-3">
+      <div class="wf-step" id="UC4-step-3">
         <div class="wf-icon notify-step"><i class="fa-solid fa-bell"></i></div>
         <div class="wf-info"><span class="wf-label">Thông báo</span><span class="wf-sub">Zalo · Slack · Email</span></div>
       </div>
       <div class="wf-arrow"><i class="fa-solid fa-arrow-right"></i></div>
-      <div class="wf-step" id="uc8-step-4">
+      <div class="wf-step" id="UC4-step-4">
         <div class="wf-icon agent-step"><i class="fa-solid fa-user-tie"></i></div>
         <div class="wf-info"><span class="wf-label">MKT Lead review</span><span class="wf-sub">Content · Segment · Kênh</span></div>
       </div>
       <div class="wf-arrow"><i class="fa-solid fa-arrow-right"></i></div>
-      <div class="wf-step decision-step" id="uc8-step-5">
+      <div class="wf-step decision-step" id="UC4-step-5">
         <div class="wf-icon decision-icon"><i class="fa-solid fa-circle-question"></i></div>
         <div class="wf-info"><span class="wf-label">Duyệt?</span><span class="wf-sub">Approve / Reject</span></div>
       </div>
       <div class="wf-arrow"><i class="fa-solid fa-arrow-right"></i></div>
-      <div class="wf-step" id="uc8-step-6">
+      <div class="wf-step" id="UC4-step-6">
         <div class="wf-icon result-step"><i class="fa-solid fa-rocket"></i></div>
         <div class="wf-info"><span class="wf-label">Gửi Campaign</span><span class="wf-sub">System tự động</span></div>
       </div>
     </div>
 
-    <div class="uc8-layout">
+    <div class="UC4-layout">
       <!-- CAMPAIGN LIST -->
       <div class="campaign-list-panel">
         <div class="panel-card">
@@ -496,12 +496,12 @@
             <button class="ctab" onclick="filterCampaigns('rejected', this)">Từ chối <span class="ctab-count" id="count-rejected">1</span></button>
             <button class="ctab" onclick="filterCampaigns('sent', this)">Đã gửi <span class="ctab-count" id="count-sent">2</span></button>
           </div>
-          <div class="campaign-list" id="uc8-campaign-list"></div>
+          <div class="campaign-list" id="UC4-campaign-list"></div>
         </div>
       </div>
 
       <!-- CAMPAIGN DETAIL -->
-      <div class="campaign-detail-panel" id="uc8-detail-panel">
+      <div class="campaign-detail-panel" id="UC4-detail-panel">
         <div class="detail-placeholder">
           <i class="fa-solid fa-list-check fa-3x"></i>
           <p>Chọn một campaign từ danh sách để xem chi tiết và thực hiện duyệt</p>
