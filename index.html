@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MKT AI Platform — Demo Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════ SIDEBAR ═══ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="logo">
+      <span class="logo-icon"><i class="fa-solid fa-bolt"></i></span>
+      <span class="logo-text">MKT<span class="logo-ai">AI</span></span>
+    </div>
+    <p class="logo-sub">Marketing Intelligence Platform</p>
+  </div>
+
+  <nav class="sidebar-nav">
+    <p class="nav-label">WORKFLOWS</p>
+    <button class="nav-btn active" data-tab="uc5" onclick="switchTab('uc5')">
+      <span class="nav-icon uc5-bg"><i class="fa-solid fa-comments"></i></span>
+      <span class="nav-content">
+        <span class="nav-uc">UC5</span>
+        <span class="nav-title">Insight Discovery</span>
+      </span>
+    </button>
+    <button class="nav-btn" data-tab="uc2" onclick="switchTab('uc2')">
+      <span class="nav-icon uc2-bg"><i class="fa-solid fa-users-rectangle"></i></span>
+      <span class="nav-content">
+        <span class="nav-uc">UC2</span>
+        <span class="nav-title">Segment Builder</span>
+      </span>
+    </button>
+    <button class="nav-btn" data-tab="uc7" onclick="switchTab('uc7')">
+      <span class="nav-icon uc7-bg"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+      <span class="nav-content">
+        <span class="nav-uc">UC7</span>
+        <span class="nav-title">Content Recommender</span>
+      </span>
+    </button>
+    <button class="nav-btn" data-tab="uc8" onclick="switchTab('uc8')">
+      <span class="nav-icon uc8-bg"><i class="fa-solid fa-circle-check"></i></span>
+      <span class="nav-content">
+        <span class="nav-uc">UC8</span>
+        <span class="nav-title">Approval Workflow</span>
+      </span>
+    </button>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="status-indicator">
+      <span class="status-dot"></span>
+      <span>Demo Mode — No Backend</span>
+    </div>
+    <div class="db-info">
+      <i class="fa-solid fa-database"></i>
+      <span>6,000,000 records (mock)</span>
+    </div>
+  </div>
+</aside>
+
+<!-- ═══════════════════════════════════════════════ MAIN ═══ -->
+<main class="main-content" id="main-content">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-toggle" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button>
+      <div id="breadcrumb" class="breadcrumb">
+        <span>UC5</span><i class="fa-solid fa-chevron-right"></i><span>Insight Discovery</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="user-chip">
+        <i class="fa-solid fa-circle-user"></i>
+        <span>Nguyễn Thị Mai</span>
+        <span class="role-badge">MKT Executor</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ══════════ UC5: INSIGHT DISCOVERY ══════════ -->
+  <section class="tab-pane active" id="tab-uc5">
+    <div class="page-header">
+      <div class="page-badge uc5">UC5</div>
+      <div>
+        <h1 class="page-title">Insight Discovery</h1>
+        <p class="page-desc">Chat tiếng Việt với AI để khám phá insight từ 6 triệu records khách hàng</p>
+      </div>
+      <div class="workflow-badge">
+        <i class="fa-solid fa-route"></i> Luồng chat hỏi AI
+      </div>
+    </div>
+
+    <!-- WORKFLOW STEPS -->
+    <div class="workflow-strip">
+      <div class="wf-step active-step" id="uc5-step-1">
+        <div class="wf-icon user-step"><i class="fa-solid fa-user"></i></div>
+        <div class="wf-info"><span class="wf-label">MKT User</span><span class="wf-sub">Chat tiếng Việt</span></div>
+      </div>
+      <div class="wf-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      <div class="wf-step" id="uc5-step-2">
+        <div class="wf-icon agent-step"><i class="fa-solid fa-microchip"></i></div>
+        <div class="wf-info"><span class="wf-label">CYO MCP</span><span class="wf-sub">Nhận & parse query</span></div>
+      </div>
+      <div class="wf-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      <div class="wf-step" id="uc5-step-3">
+        <div class="wf-icon data-step"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+        <div class="wf-info"><span class="wf-label">DataAnalyst Agent</span><span class="wf-sub">Query Elasticsearch</span></div>
+      </div>
+      <div class="wf-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      <div class="wf-step" id="uc5-step-4">
+        <div class="wf-icon insight-step"><i class="fa-solid fa-brain"></i></div>
+        <div class="wf-info"><span class="wf-label">InsightGen Agent</span><span class="wf-sub">RFM · Cohort · Trend</span></div>
+      </div>
+      <div class="wf-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      <div class="wf-step" id="uc5-step-5">
+        <div class="wf-icon verify-step"><i class="fa-solid fa-shield-halved"></i></div>
+        <div class="wf-info"><span class="wf-label">QualifyCheck Agent</span><span class="wf-sub">Chống hallucination</span></div>
+      </div>
+      <div class="wf-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      <div class="wf-step" id="uc5-step-6">
+        <div class="wf-icon result-step"><i class="fa-solid fa-chart-column"></i></div>
+        <div class="wf-info"><span class="wf-label">Kết quả trả về</span><span class="wf-sub">Sơ đồ · Bảng · Gợi ý</span></div>
+      </div>
+    </div>
+
+    <!-- CHAT INTERFACE -->
+    <div class="chat-container">
+      <div class="chat-sidebar">
+        <p class="chat-side-title"><i class="fa-solid fa-lightbulb"></i> Câu hỏi mẫu</p>
+        <div class="sample-questions" id="uc5-samples">
+          <button class="sample-q" onclick="fillQuestion(this)">Tháng này KH nào chưa mua lại từ 60 ngày trở lên?</button>
+          <button class="sample-q" onclick="fillQuestion(this)">Top 20 khách hàng có giá trị đơn hàng cao nhất Q4?</button>
+          <button class="sample-q" onclick="fillQuestion(this)">Phân tích Cohort retention của KH tháng 10/2024</button>
+          <button class="sample-q" onclick="fillQuestion(this)">KH nào mua polo nhưng chưa thử áo khoác?</button>
+          <button class="sample-q" onclick="fillQuestion(this)">Xu hướng doanh thu theo kênh Zalo vs SMS 3 tháng qua?</button>
+          <button class="sample-q" onclick="fillQuestion(this)">Tỷ lệ churn của KH mới trong 90 ngày đầu?</button>
+        </div>
+      </div>
+
+      <div class="chat-main">
+        <div class="chat-messages" id="uc5-messages">
+          <div class="chat-msg system-msg">
+            <div class="msg-avatar"><i class="fa-solid fa-robot"></i></div>
+            <div class="msg-bubble">
+              <p>Xin chào! Tôi là <strong>MKT AI Assistant</strong> 👋</p>
+              <p>Hãy hỏi tôi bất kỳ câu hỏi nào về dữ liệu khách hàng bằng tiếng Việt. Tôi sẽ phân tích từ <strong>6 triệu records</strong> trên Elasticsearch và trả về insight ngay lập tức.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="chat-input-area">
+          <div class="chat-input-wrap">
+            <textarea id="uc5-input" class="chat-input" placeholder="Nhập câu hỏi bằng tiếng Việt... (Enter để gửi)" rows="2"
+              onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); sendInsightQuery();}"></textarea>
+            <button class="chat-send-btn" onclick="sendInsightQuery()">
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </div>
+          <p class="chat-hint"><i class="fa-solid fa-info-circle"></i> Shift+Enter để xuống dòng · Dữ liệu demo không chứa PII thực</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ UC2: SEGMENT BUILDER ══════════ -->
+  <section class="tab-pane" id="tab-uc2">
+    <div class="page-header">
+      <div class="page-badge uc2">UC2</div>
+      <div>
+        <h1 class="page-title">Segment Builder</h1>
+        <p class="page-desc">Mô tả nhóm khách hàng bằng tiếng Việt — AI tự động tạo filter và truy vấn dữ liệu</p>
+      </div>
+      <div class="workflow-badge">
+        <i class="fa-solid fa-route"></i> Luồng tạo nhóm KH
+      </div>
+    </div>
+
+    <!-- WORKFLOW STEPS -->
+    <div class="workflow-strip">
+      <div class="wf-step active-step" id="uc2-step-1">
+        <div class="wf-icon user-step"><i class="fa-solid fa-user"></i></div>
+        <div class="wf-info"><span class="wf-label">MKT mô tả</span><span class="wf-sub">Ngôn ngữ tự nhiên</span></div>
+      </div>
+      <div class="wf-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      <div class="wf-step" id="uc2-step-2">
+        <div class="wf-icon agent-step"><i class="fa-solid fa-filter"></i></div>
+        <div class="wf-info"><span class="wf-label">SegmentChat Agent</span><span class="wf-sub">Tiếng Việt → Filter</span></div>
+      </div>
+      <div class="wf-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      <div class="wf-step" id="uc2-step-3">
+        <div class="wf-icon data-step"><i class="fa-solid fa-database"></i></div>
+        <div class="wf-info"><span class="wf-label">Elasticsearch Query</span><span class="wf-sub">6M records</span></div>
+      </div>
+      <div class="wf-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      <div class="wf-step" id="uc2-step-4">
+        <div class="wf-icon preview-step"><i class="fa-solid fa-eye"></i></div>
+        <div class="wf-info"><span class="wf-label">Preview Segment</span><span class="wf-sub">X KH phù hợp</span></div>
+      </div>
+      <div class="wf-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      <div class="wf-step decision-step" id="uc2-step-5">
+        <div class="wf-icon decision-icon"><i class="fa-solid fa-circle-question"></i></div>
+        <div class="wf-info"><span class="wf-label">MKT xác nhận?</span><span class="wf-sub">Kiểm tra & duyệt</span></div>
+      </div>
+      <div class="wf-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      <div class="wf-step" id="uc2-step-6">
+        <div class="wf-icon export-step"><i class="fa-solid fa-share-from-square"></i></div>
+        <div class="wf-info"><span class="wf-label">Export</span><span class="wf-sub">Zalo · SMS · FB · Excel</span></div>
+      </div>
+    </div>
+
+    <div class="uc2-layout">
+      <!-- LEFT: INPUT PANEL -->
+      <div class="segment-input-panel">
+        <div class="panel-card">
+          <h3 class="panel-title"><i class="fa-solid fa-pen-to-square"></i> Mô tả Segment</h3>
+          <textarea id="uc2-input" class="segment-textarea"
+            placeholder="Ví dụ: Khách hàng mua polo tại Hà Nội, chưa mua lại trong 30 ngày, độ tuổi 25-40..."></textarea>
+
+          <div class="sample-segs">
+            <p class="sample-label">Mẫu nhanh:</p>
+            <div class="sample-tags">
+              <span class="seg-tag" onclick="fillSegment(this)">KH Hà Nội, mua polo, chưa mua 30 ngày</span>
+              <span class="seg-tag" onclick="fillSegment(this)">KH VIP chưa mua 60 ngày (win-back)</span>
+              <span class="seg-tag" onclick="fillSegment(this)">KH mới tháng 10, chưa mua lần 2</span>
+              <span class="seg-tag" onclick="fillSegment(this)">Nữ 25–35 tuổi, mua đầm, TP.HCM</span>
+              <span class="seg-tag" onclick="fillSegment(this)">KH sinh nhật tháng này, chưa nhận ưu đãi</span>
+            </div>
+          </div>
+
+          <button class="btn-primary" onclick="buildSegment()" id="uc2-build-btn">
+            <i class="fa-solid fa-magnifying-glass"></i> Xây dựng Segment
+          </button>
+        </div>
+
+        <!-- FILTER CARD -->
+        <div class="panel-card hidden" id="uc2-filter-card">
+          <h3 class="panel-title"><i class="fa-solid fa-sliders"></i> Filter Logic (Auto-generated)</h3>
+          <div class="filter-tags" id="uc2-filter-tags"></div>
+          <div class="json-preview" id="uc2-json-preview"></div>
+        </div>
+      </div>
+
+      <!-- RIGHT: RESULT PANEL -->
+      <div class="segment-result-panel hidden" id="uc2-result-panel">
+        <!-- PREVIEW STATS -->
+        <div class="panel-card">
+          <h3 class="panel-title"><i class="fa-solid fa-chart-pie"></i> Preview Segment</h3>
+          <div class="seg-stats" id="uc2-stats">
+            <div class="stat-box highlight">
+              <span class="stat-num" id="uc2-count">0</span>
+              <span class="stat-lbl">Khách hàng</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-num" id="uc2-pct">0%</span>
+              <span class="stat-lbl">% tổng DB</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-num" id="uc2-avg-order">0đ</span>
+              <span class="stat-lbl">AOV trung bình</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-num" id="uc2-avg-days">0</span>
+              <span class="stat-lbl">Ngày chưa mua TB</span>
+            </div>
+          </div>
+
+          <!-- WARNING -->
+          <div class="seg-warning hidden" id="uc2-warning">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <span id="uc2-warning-text">Số lượng KH thấp hơn ngưỡng 500. AI gợi ý nới rộng điều kiện.</span>
+            <button class="btn-link" onclick="expandCondition()">Nới rộng điều kiện →</button>
+          </div>
+
+          <!-- SAMPLE TABLE -->
+          <div class="seg-table-wrap">
+            <table class="seg-table" id="uc2-table">
+              <thead>
+                <tr>
+                  <th>Customer ID</th>
+                  <th>Segment</th>
+                  <th>Khu vực</th>
+                  <th>Ngày mua cuối</th>
+                  <th>AOV</th>
+                  <th>RFM Score</th>
+                </tr>
+              </thead>
+              <tbody id="uc2-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="seg-actions" id="uc2-actions">
+            <button class="btn-secondary" onclick="rejectSegment()"><i class="fa-solid fa-rotate-left"></i> Làm lại</button>
+            <button class="btn-primary" onclick="confirmSegment()"><i class="fa-solid fa-check"></i> Xác nhận Segment</button>
+          </div>
+        </div>
+
+        <!-- EXPORT CARD -->
+        <div class="panel-card hidden" id="uc2-export-card">
+          <h3 class="panel-title"><i class="fa-solid fa-share-nodes"></i> Export Segment</h3>
+          <p class="export-note"><i class="fa-solid fa-lock"></i> Chỉ Customer ID được gửi lên AI — PII ở lại on-premise</p>
+          <div class="export-channels">
+            <button class="export-btn zalo" onclick="exportChannel('Zalo OA')"><i class="fa-solid fa-paper-plane"></i> Zalo OA</button>
+            <button class="export-btn sms" onclick="exportChannel('SMS Campaign')"><i class="fa-solid fa-sms"></i> SMS Campaign</button>
+            <button class="export-btn fb" onclick="exportChannel('Facebook Ads')"><i class="fa-brands fa-facebook"></i> Facebook Ads</button>
+            <button class="export-btn excel" onclick="exportChannel('Excel')"><i class="fa-solid fa-file-excel"></i> Excel</button>
+            <button class="export-btn uc7" onclick="sendToUC7()"><i class="fa-solid fa-wand-magic-sparkles"></i> Gửi sang UC7 →</button>
+          </div>
+          <div class="export-status hidden" id="uc2-export-status"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ UC7: CONTENT RECOMMENDER ══════════ -->
+  <section class="tab-pane" id="tab-uc7">
+    <div class="page-header">
+      <div class="page-badge uc7">UC7</div>
+      <div>
+        <h1 class="page-title">Content Recommender</h1>
+        <p class="page-desc">AI sinh nội dung campaign theo segment, kênh và Brand Voice YODY</p>
+      </div>
+      <div class="workflow-badge">
+        <i class="fa-solid fa-route"></i> Luồng AI gợi ý nội dung
+      </div>
+    </div>
+
+    <!-- WORKFLOW STEPS -->
+    <div class="workflow-strip">
+      <div class="wf-step active-step" id="uc7-step-1">
+        <div class="wf-icon preview-step"><i class="fa-solid fa-users"></i></div>
+        <div class="wf-info"><span class="wf-label">Segment đã tạo</span><span class="wf-sub">Từ UC2</span></div>
+      </div>
+      <div class="wf-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      <div class="wf-step" id="uc7-step-2">
+        <div class="wf-icon user-step"><i class="fa-solid fa-bullseye"></i></div>
+        <div class="wf-info"><span class="wf-label">Chọn kênh & mục tiêu</span><span class="wf-sub">ZNS · SMS · Email · Push</span></div>
+      </div>
+      <div class="wf-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      <div class="wf-step" id="uc7-step-3">
+        <div class="wf-icon agent-step"><i class="fa-solid fa-pen-nib"></i></div>
+        <div class="wf-info"><span class="wf-label">ContentGen Agent</span><span class="wf-sub">Profile · BrandVoice · Kênh</span></div>
+      </div>
+      <div class="wf-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      <div class="wf-step" id="uc7-step-4">
+        <div class="wf-icon insight-step"><i class="fa-solid fa-copy"></i></div>
+        <div class="wf-info"><span class="wf-label">Draft Content</span><span class="wf-sub">Biến thể A/B</span></div>
+      </div>
+      <div class="wf-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      <div class="wf-step decision-step" id="uc7-step-5">
+        <div class="wf-icon user-step"><i class="fa-solid fa-user-pen"></i></div>
+        <div class="wf-info"><span class="wf-label">MKT Review</span><span class="wf-sub">Chỉnh sửa tự do</span></div>
+      </div>
+      <div class="wf-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      <div class="wf-step" id="uc7-step-6">
+        <div class="wf-icon export-step"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+        <div class="wf-info"><span class="wf-label">Gửi sang UC8</span><span class="wf-sub">Approval Workflow</span></div>
+      </div>
+    </div>
+
+    <div class="uc7-layout">
+      <!-- CONFIG PANEL -->
+      <div class="content-config-panel">
+        <div class="panel-card">
+          <h3 class="panel-title"><i class="fa-solid fa-gear"></i> Cấu hình Campaign</h3>
+
+          <div class="form-group">
+            <label>Segment đầu vào</label>
+            <div class="segment-chip" id="uc7-segment-chip">
+              <i class="fa-solid fa-users"></i>
+              <span id="uc7-segment-name">Chưa có segment — vào UC2 để tạo</span>
+              <span class="chip-count hidden" id="uc7-segment-count"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Kênh gửi</label>
+            <div class="channel-select" id="uc7-channel-select">
+              <button class="ch-btn active" data-ch="ZNS" onclick="selectChannel(this)"><i class="fa-solid fa-paper-plane"></i> ZNS Zalo</button>
+              <button class="ch-btn" data-ch="SMS" onclick="selectChannel(this)"><i class="fa-solid fa-sms"></i> SMS</button>
+              <button class="ch-btn" data-ch="Email" onclick="selectChannel(this)"><i class="fa-solid fa-envelope"></i> Email</button>
+              <button class="ch-btn" data-ch="Push" onclick="selectChannel(this)"><i class="fa-solid fa-bell"></i> Push Notification</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Mục tiêu Campaign</label>
+            <select class="form-select" id="uc7-goal">
+              <option value="winback">Win-back (Tái kích hoạt KH)</option>
+              <option value="upsell">Upsell (Cross-sell sản phẩm)</option>
+              <option value="birthday">Birthday Campaign (Sinh nhật KH)</option>
+              <option value="promo">Flash Sale / Khuyến mãi</option>
+              <option value="loyalty">Loyalty Reward (Tri ân KH VIP)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Brand Voice</label>
+            <div class="brand-voice-chip">
+              <i class="fa-solid fa-megaphone"></i>
+              <span>YODY Brand Voice</span>
+              <span class="bv-tag">Thân thiện · Năng động · Gần gũi</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Số biến thể</label>
+            <div class="variant-select">
+              <button class="var-btn active" onclick="selectVariants(this, 1)">1 bản</button>
+              <button class="var-btn" onclick="selectVariants(this, 2)">A/B (2 bản)</button>
+              <button class="var-btn" onclick="selectVariants(this, 3)">A/B/C (3 bản)</button>
+            </div>
+          </div>
+
+          <button class="btn-primary full-width" onclick="generateContent()" id="uc7-gen-btn">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> Tạo nội dung với AI
+          </button>
+        </div>
+      </div>
+
+      <!-- CONTENT DRAFTS -->
+      <div class="content-drafts-panel">
+        <div class="drafts-placeholder" id="uc7-placeholder">
+          <i class="fa-solid fa-wand-magic-sparkles fa-3x"></i>
+          <p>Cấu hình campaign và nhấn <strong>"Tạo nội dung với AI"</strong> để ContentGen Agent sinh draft</p>
+        </div>
+        <div class="drafts-container hidden" id="uc7-drafts"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ UC8: APPROVAL WORKFLOW ══════════ -->
+  <section class="tab-pane" id="tab-uc8">
+    <div class="page-header">
+      <div class="page-badge uc8">UC8</div>
+      <div>
+        <h1 class="page-title">Approval Workflow</h1>
+        <p class="page-desc">Duyệt campaign trước khi gửi — MKT Lead review và phê duyệt tự động</p>
+      </div>
+      <div class="workflow-badge">
+        <i class="fa-solid fa-route"></i> Luồng duyệt campaign
+      </div>
+    </div>
+
+    <!-- WORKFLOW STEPS -->
+    <div class="workflow-strip">
+      <div class="wf-step active-step" id="uc8-step-1">
+        <div class="wf-icon data-step"><i class="fa-solid fa-box"></i></div>
+        <div class="wf-info"><span class="wf-label">Campaign Package</span><span class="wf-sub">Segment · Content · Kênh</span></div>
+      </div>
+      <div class="wf-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      <div class="wf-step" id="uc8-step-2">
+        <div class="wf-icon user-step"><i class="fa-solid fa-paper-plane"></i></div>
+        <div class="wf-info"><span class="wf-label">Submit duyệt</span><span class="wf-sub">MKT Executor gửi</span></div>
+      </div>
+      <div class="wf-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      <div class="wf-step" id="uc8-step-3">
+        <div class="wf-icon notify-step"><i class="fa-solid fa-bell"></i></div>
+        <div class="wf-info"><span class="wf-label">Thông báo</span><span class="wf-sub">Zalo · Slack · Email</span></div>
+      </div>
+      <div class="wf-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      <div class="wf-step" id="uc8-step-4">
+        <div class="wf-icon agent-step"><i class="fa-solid fa-user-tie"></i></div>
+        <div class="wf-info"><span class="wf-label">MKT Lead review</span><span class="wf-sub">Content · Segment · Kênh</span></div>
+      </div>
+      <div class="wf-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      <div class="wf-step decision-step" id="uc8-step-5">
+        <div class="wf-icon decision-icon"><i class="fa-solid fa-circle-question"></i></div>
+        <div class="wf-info"><span class="wf-label">Duyệt?</span><span class="wf-sub">Approve / Reject</span></div>
+      </div>
+      <div class="wf-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      <div class="wf-step" id="uc8-step-6">
+        <div class="wf-icon result-step"><i class="fa-solid fa-rocket"></i></div>
+        <div class="wf-info"><span class="wf-label">Gửi Campaign</span><span class="wf-sub">System tự động</span></div>
+      </div>
+    </div>
+
+    <div class="uc8-layout">
+      <!-- CAMPAIGN LIST -->
+      <div class="campaign-list-panel">
+        <div class="panel-card">
+          <div class="panel-title-row">
+            <h3 class="panel-title"><i class="fa-solid fa-list-check"></i> Danh sách Campaign chờ duyệt</h3>
+            <button class="btn-sm" onclick="createSampleCampaign()"><i class="fa-solid fa-plus"></i> Tạo mẫu</button>
+          </div>
+          <div class="campaign-tabs">
+            <button class="ctab active" onclick="filterCampaigns('pending', this)">Chờ duyệt <span class="ctab-count" id="count-pending">3</span></button>
+            <button class="ctab" onclick="filterCampaigns('approved', this)">Đã duyệt <span class="ctab-count" id="count-approved">2</span></button>
+            <button class="ctab" onclick="filterCampaigns('rejected', this)">Từ chối <span class="ctab-count" id="count-rejected">1</span></button>
+            <button class="ctab" onclick="filterCampaigns('sent', this)">Đã gửi <span class="ctab-count" id="count-sent">2</span></button>
+          </div>
+          <div class="campaign-list" id="uc8-campaign-list"></div>
+        </div>
+      </div>
+
+      <!-- CAMPAIGN DETAIL -->
+      <div class="campaign-detail-panel" id="uc8-detail-panel">
+        <div class="detail-placeholder">
+          <i class="fa-solid fa-list-check fa-3x"></i>
+          <p>Chọn một campaign từ danh sách để xem chi tiết và thực hiện duyệt</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- TOAST NOTIFICATIONS -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- LOADING OVERLAY -->
+<div class="loading-overlay hidden" id="loading-overlay">
+  <div class="loading-card">
+    <div class="spinner"></div>
+    <p class="loading-text" id="loading-text">AI đang xử lý...</p>
+    <div class="loading-steps" id="loading-steps"></div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
